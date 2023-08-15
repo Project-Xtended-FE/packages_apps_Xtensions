@@ -79,6 +79,13 @@
             android:summary="@string/themes_navigation_bar_icons_summary"
             android:fragment="org.lunaris.settings.fragments.themes.NavigationBarIcons"/>
             
+        <!-- Data icon style -->  
+        <Preference
+            android:key="android.customization.sb_data"
+            android:title="@string/theme_customization_data_title"
+            android:summary="@string/theme_customization_data_summary"
+            android:fragment="org.lunaris.settings.fragments.themes.DataStyles"/>
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -108,6 +108,8 @@
     <string name="quick_settings_notification_category">QS notification category</string>
     <string name="status_bar_battery_category">Statusbar battery category</string>
     <string name="ambient_display_category_title">Ambient display category</string>
+    <string name="theme_customization_data_title">Data icon style</string>
+    <string name="theme_customization_data_summary">Set custom data icon style</string>
 
     <!-- Themes/Boot animation preview -->
     <string name="boot_animation_preview_desc">Preview of the selected boot animation</string>
