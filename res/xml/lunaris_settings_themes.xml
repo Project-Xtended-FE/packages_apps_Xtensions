@@ -215,6 +215,13 @@
         android:key="settings_category"
         android:title="@string/settings_category_title">
         
+        <!-- Boot animation -->
+        <Preference
+            android:key="boot_animation"
+            android:title="@string/themes_boot_animation_title"
+            android:summary="@string/themes_boot_animation_summary"
+            android:fragment="org.lunaris.settings.fragments.themes.BootAnimation" />
+
         <org.lunaris.settings.preferences.SystemSettingListPreference
             android:key="search_bar_style"
             android:title="@string/search_bar_style_title"
