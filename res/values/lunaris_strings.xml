@@ -17,9 +17,9 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- Singularity -->
-    <string name="lunaris_dashboard_title">Singularity</string>
-    <string name="lunaris_dashboard_summary">Explore infinity</string>
+    <!-- Xtensions -->
+    <string name="x_settings_title">X-Tensions</string>
+    <string name="x_settings_summary">Our customization hub</string>
 
     <!-- Categories -->
     <string name="themes_title">User Interface</string>
