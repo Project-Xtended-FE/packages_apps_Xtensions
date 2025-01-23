@@ -17,7 +17,7 @@ public class LunarisSettings extends DashboardFragment {
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.lunaris_settings;
+        return R.xml.xtended_dashboard;
     }
 
     @Override
@@ -39,5 +39,5 @@ public class LunarisSettings extends DashboardFragment {
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.lunaris_settings);
+            new BaseSearchIndexProvider(R.xml.xtended_dashboard);
 }
