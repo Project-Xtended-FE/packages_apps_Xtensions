@@ -1538,4 +1538,9 @@
     <string name="flashlight_on_call_ignore_dnd_title">Ignore DND</string>
     <string name="flashlight_on_call_ignore_dnd_summary">Whether to flash when Do Not Disturb mode is active</string>
     <string name="flashlight_on_call_rate_title">Blink rate</string>
+
+    <!-- Title for the option to use classic back gesture style -->
+    <string name="back_gesture_style_classic_title">Use simple back gesture style</string>
+    <!-- Summary for the option to use classic back gesture style -->
+    <string name="back_gesture_style_classic_summary">Switch between the new dotted back and the simple arrow style</string>
 </resources>
