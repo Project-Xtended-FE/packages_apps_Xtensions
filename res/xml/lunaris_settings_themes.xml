@@ -112,14 +112,14 @@
             android:defaultValue="0"
             android:summary="%s" />
 
-        <!-- Notification styles    
+        <!-- Notification styles -->
         <org.lunaris.settings.preferences.SystemSettingListPreference
             android:key="notification_style"
             android:title="@string/notif_style_title"
             android:entries="@array/notif_style_entries"
             android:entryValues="@array/notif_style_values"
             android:summary="%s"
-            android:defaultValue="0" /> -->
+            android:defaultValue="0" />
 
         <!-- Power menu styles -->      
         <org.lunaris.settings.preferences.SystemSettingListPreference
@@ -130,14 +130,14 @@
             android:summary="%s"
             android:defaultValue="0" />
 
-        <!-- Progress bar styles  
+        <!-- Progress bar styles -->
         <org.lunaris.settings.preferences.SystemSettingListPreference
             android:key="progress_bar_style"
             android:title="@string/progress_bar_style_title"
             android:entries="@array/progress_bar_style_entries"
             android:entryValues="@array/progress_bar_style_values"
             android:summary="%s"
-            android:defaultValue="0" /> --> 
+            android:defaultValue="0" />
 
     </PreferenceCategory>
 

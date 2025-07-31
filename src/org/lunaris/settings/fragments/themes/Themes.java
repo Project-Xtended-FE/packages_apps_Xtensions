@@ -51,6 +51,8 @@ public class Themes extends SettingsPreferenceFragment implements
     private static final String KEY_LOCK_SOUND = "lock_sound";
     private static final String KEY_UNLOCK_SOUND = "unlock_sound";
     private static final String KEY_ANIMATIONS_CATEGORY = "themes_animations_category";
+    private static final String KEY_PGB_STYLE = "progress_bar_style";
+    private static final String KEY_NOTIF_STYLE = "notification_style";
     private static final String KEY_POWERMENU_STYLE = "powermenu_style";
     private static final String KEY_FONT_SETTINGS = "font_settings";
 
@@ -62,10 +64,26 @@ public class Themes extends SettingsPreferenceFragment implements
             "com.android.theme.powermenu.layers"
     };
 
+    private static final String[] NOTIF_OVERLAYS = {
+            "com.android.theme.notification.cyberpunk",
+            "com.android.theme.notification.duoline",
+            "com.android.theme.notification.ios",
+            "com.android.theme.notification.layers"
+    };
+
+    private static final String[] PROGRESS_BAR_OVERLAYS = {
+            "com.android.theme.progressbar.blocky_thumb",
+            "com.android.theme.progressbar.minimal_thumb",
+            "com.android.theme.progressbar.outline_thumb",
+            "com.android.theme.progressbar.shishu"
+    };
+
     private GlobalSettingListPreference mLockSound;
     private GlobalSettingListPreference mUnlockSound;
     private PreferenceCategory mAnimationsCategory;
+    private SystemSettingListPreference mNotificationStylePref;
     private SystemSettingListPreference mPowerMenuStylePref;
+    private SystemSettingListPreference mProgressBarPref;
     private Preference mFontSettingsPref;
     private ThemeUtils mThemeUtils;
 
@@ -87,6 +105,12 @@ public class Themes extends SettingsPreferenceFragment implements
         mUnlockSound.setOnPreferenceChangeListener(this);
         
         mAnimationsCategory = (PreferenceCategory) findPreference(KEY_ANIMATIONS_CATEGORY);
+
+        mProgressBarPref = findPreference(KEY_PGB_STYLE);
+        mProgressBarPref.setOnPreferenceChangeListener(this);
+
+        mNotificationStylePref = findPreference(KEY_NOTIF_STYLE);
+        mNotificationStylePref.setOnPreferenceChangeListener(this);
 
         mPowerMenuStylePref = findPreference(KEY_POWERMENU_STYLE);
         mPowerMenuStylePref.setOnPreferenceChangeListener(this);
@@ -127,6 +151,14 @@ public class Themes extends SettingsPreferenceFragment implements
                 "com.android.systemui", 0, POWER_MENU_OVERLAYS, false);
     }
 
+    private void updateNotifStyle() {
+        updateStyle(KEY_NOTIF_STYLE, "android.theme.customization.notification", "com.android.systemui", 0, NOTIF_OVERLAYS, true);
+    }
+
+    private void updateProgressBarStyle() {
+        updateStyle(KEY_PGB_STYLE, "android.theme.customization.progress_bar", "android", 0, PROGRESS_BAR_OVERLAYS, false);
+    }
+ 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         final Context context = getContext();
@@ -144,8 +176,17 @@ public class Themes extends SettingsPreferenceFragment implements
                 return false;
             }
         }
-        
-        if (preference == mPowerMenuStylePref) {
+        if (preference == mProgressBarPref) {
+            Settings.System.putIntForUser(getActivity().getContentResolver(),
+                    KEY_PGB_STYLE, value, UserHandle.USER_CURRENT);
+            updateProgressBarStyle();
+            return true;
+        } else if (preference == mNotificationStylePref) {
+            Settings.System.putIntForUser(getActivity().getContentResolver(),
+                    KEY_NOTIF_STYLE, value, UserHandle.USER_CURRENT);
+            updateNotifStyle();
+            return true;
+        } else if (preference == mPowerMenuStylePref) {
             Settings.System.putIntForUser(getActivity().getContentResolver(),
                     KEY_POWERMENU_STYLE, value, UserHandle.USER_CURRENT);
             updatePowerMenuStyle();
